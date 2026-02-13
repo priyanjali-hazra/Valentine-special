@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine Proposal 💘</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #fff0f7, #ffb3d9, #ff5fae);
+      overflow: hidden;
+      padding: 18px;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: floatUp linear infinite;
+      opacity: 0.75;
+      user-select: none;
+      pointer-events: none;
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,0.15));
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(110vh) scale(0.9); }
+      to { transform: translateY(-20vh) scale(1.25); }
+    }
+
+    .card {
+      width: min(560px, 100%);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 47, 122, 0.25);
+      border-radius: 30px;
+      padding: 30px 22px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      position: relative;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff2f7a, #ff7bbd);
+      color: white;
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+      letter-spacing: 0.2px;
+      box-shadow: 0 14px 30px rgba(255, 47, 122, 0.25);
+    }
+
+    .title {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #ff2f7a;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      margin-top: 12px;
+      font-size: 1.05rem;
+      color: #2f1f2a;
+      line-height: 1.5;
+      font-weight: 650;
+    }
+
+    .emojiRow {
+      margin-top: 14px;
+      font-size: 1.8rem;
+      letter-spacing: 6px;
+      animation: pop 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pop {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .btnRow {
+      margin-top: 26px;
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      position: relative;
+      min-height: 110px;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      font-weight: 900;
+      font-size: 1.1rem;
+      padding: 14px 22px;
+      border-radius: 18px;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      user-select: none;
+    }
+
+    button:active { transform: scale(0.96); }
+
+    .yesBtn {
+      background: linear-gradient(135deg, #00e0a4, #00b7ff);
+      color: white;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.20);
+      z-index: 2;
+      position: relative;
+    }
+
+    .yesBtn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .noBtn {
+      background: rgba(255, 47, 122, 0.10);
+      color: #ff2f7a;
+      border: 2px solid rgba(255, 47, 122, 0.25);
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12);
+      position: absolute;
+      right: 12%;
+      z-index: 3;
+    }
+
+    .footer {
+      margin-top: 18px;
+      font-size: 0.95rem;
+      color: #2f1f2a;
+      font-weight: 650;
+    }
+
+    .result {
+      display: none;
+      margin-top: 20px;
+      background: rgba(255, 47, 122, 0.08);
+      border: 1px solid rgba(255, 47, 122, 0.18);
+      padding: 18px;
+      border-radius: 22px;
+      color: #2a1c25;
+      font-size: 1.1rem;
+      line-height: 1.55;
+      animation: fadeIn 0.5s ease forwards;
+      font-weight: 750;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0px); }
+    }
+
+    .kiss {
+      font-size: 2.3rem;
+      margin-top: 10px;
+    }
+
+    .hint {
+      margin-top: 8px;
+      font-size: 0.95rem;
+      opacity: 0.95;
+      color: #2f1f2a;
+      font-weight: 650;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+
+    .popup {
+      width: min(420px, 100%);
+      background: rgba(255,255,255,0.96);
+      border-radius: 22px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 25px 80px rgba(0,0,0,0.35);
+      animation: popIn 0.2s ease forwards;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .popup h3 {
+      font-size: 1.2rem;
+      color: #ff2f7a;
+      margin-bottom: 10px;
+      font-weight: 900;
+    }
+
+    .popup p {
+      color: #222;
+      font-weight: 800;
+      line-height: 1.4;
+      margin-bottom: 14px;
+    }
+
+    .popup button {
+      width: 100%;
+      background: linear-gradient(135deg, #ff2f7a, #ff7bbd);
+      color: white;
+      border-radius: 16px;
+      padding: 12px;
+      font-size: 1.05rem;
+    }
+
+    .musicBtn {
+      margin-top: 14px;
+      background: rgba(255, 47, 122, 0.10);
+      border: 1px solid rgba(255, 47, 122, 0.25);
+      color: #ff2f7a;
+      font-weight: 900;
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card" id="card">
+    <div class="badge">Your Name ❤️ Your Partner</div>
+
+    <div class="title">Would you be my Valentine? 💘</div>
+
+    <div class="subtitle">
+      Hey love 😌❤️  
+      I have one small question for you...  
+      and only one correct answer 😈✨
+    </div>
+
+    <div class="emojiRow">💖🌹🥰💌✨</div>
+
+    <button class="musicBtn" id="musicBtn">🎶 Tap to play romantic music</button>
+
+    <div class="btnRow" id="btnRow">
+      <button class="yesBtn" id="yesBtn">YES 😍</button>
+      <button class="noBtn" id="noBtn">NO 🙄</button>
+    </div>
+
+    <div class="result" id="result">
+      YAYYYYY!! 😭💞  
+      Now you are officially my Valentine 🥰🌹  
+      <div class="kiss">😘💋💘</div>
+      <div class="hint">Now come here... I want my hug 🤭</div>
+    </div>
+
+    <div class="footer">Made with love 💕</div>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="popup">
+      <h3>ARE YOU SURE? 😭💔</h3>
+      <p>
+        Don’t break my heart 🥺  
+        Just press YES 😤💘
+      </p>
+      <button id="okPopup">Okay okay 😅💞</button>
+    </div>
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Floating hearts generator
+    const hearts = ["💖","💘","💕","💗","💓","💞","🌹","✨","😘"];
+    function spawnHeart() {
+      const el = document.createElement("div");
+      el.className = "heart";
+      el.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.animationDuration = (4 + Math.random() * 5) + "s";
+      el.style.fontSize = (16 + Math.random() * 22) + "px";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 9000);
+    }
+    setInterval(spawnHeart, 220);
+
+    const noBtn = document.getElementById("noBtn");
+    const btnRow = document.getElementById("btnRow");
+    const yesBtn = document.getElementById("yesBtn");
+    const result = document.getElementById("result");
+
+    const overlay = document.getElementById("overlay");
+    const okPopup = document.getElementById("okPopup");
+
+    const musicBtn = document.getElementById("musicBtn");
+    const bgMusic = document.getElementById("bgMusic");
+
+    let noHoverCount = 0;
+    let musicPlaying = false;
+
+    function rectsOverlap(r1, r2) {
+      return !(
+        r1.right < r2.left ||
+        r1.left > r2.right ||
+        r1.bottom < r2.top ||
+        r1.top > r2.bottom
+      );
+    }
+
+    // Move NO button but NEVER over YES button
+    function moveNoButton() {
+      const area = btnRow.getBoundingClientRect();
+      const yesRect = yesBtn.getBoundingClientRect();
+
+      const padding = 8;
+
+      const maxX = area.width - noBtn.offsetWidth - padding;
+      const maxY = area.height - noBtn.offsetHeight - padding;
+
+      let tries = 0;
+
+      while (tries < 40) {
+        const x = Math.random() * Math.max(maxX, 1);
+        const y = Math.random() * Math.max(maxY, 1);
+
+        // Predict NO rect in viewport
+        const predicted = {
+          left: area.left + x,
+          top: area.top + y,
+          right: area.left + x + noBtn.offsetWidth,
+          bottom: area.top + y + noBtn.offsetHeight
+        };
+
+        // Extra safe zone around YES button
+        const safeYes = {
+          left: yesRect.left - 30,
+          top: yesRect.top - 20,
+          right: yesRect.right + 30,
+          bottom: yesRect.bottom + 20
+        };
+
+        if (!rectsOverlap(predicted, safeYes)) {
+          noBtn.style.left = x + "px";
+          noBtn.style.top = y + "px";
+          noBtn.style.right = "auto";
+          return;
+        }
+
+        tries++;
+      }
+
+      // fallback
+      noBtn.style.left = "70%";
+      noBtn.style.top = "0px";
+      noBtn.style.right = "auto";
+    }
+
+    function showPopup() {
+      overlay.style.display = "flex";
+    }
+
+    function hidePopup() {
+      overlay.style.display = "none";
+    }
+
+    okPopup.addEventListener("click", () => {
+      hidePopup();
+      moveNoButton();
+    });
+
+    // runs away even when mouse comes near
+    document.addEventListener("mousemove", (e) => {
+      if (noBtn.style.display === "none") return;
+
+      const rect = noBtn.getBoundingClientRect();
+      const btnCenterX = rect.left + rect.width / 2;
+      const btnCenterY = rect.top + rect.height / 2;
+
+      const distX = e.clientX - btnCenterX;
+      const distY = e.clientY - btnCenterY;
+
+      const distance = Math.sqrt(distX * distX + distY * distY);
+
+      if (distance < 120) {
+        noHoverCount++;
+        moveNoButton();
+        if (noHoverCount === 6) showPopup();
+      }
+    });
+
+    noBtn.addEventListener("mouseenter", () => {
+      noHoverCount++;
+      moveNoButton();
+      if (noHoverCount >= 5) showPopup();
+    });
+
+    noBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      noHoverCount++;
+      moveNoButton();
+      if (noHoverCount >= 3) showPopup();
+    });
+
+    document.addEventListener("touchstart", () => {
+      if (noBtn.style.display === "none") return;
+      noHoverCount++;
+      moveNoButton();
+      if (noHoverCount >= 3) showPopup();
+    }, { passive: true });
+
+    yesBtn.addEventListener("click", () => {
+      result.style.display = "block";
+      yesBtn.innerText = "YES 💍😍";
+      noBtn.style.display = "none";
+      hidePopup();
+      confettiBlast();
+    });
+
+    musicBtn.addEventListener("click", async () => {
+      try {
+        if (!musicPlaying) {
+          await bgMusic.play();
+          musicPlaying = true;
+          musicBtn.innerText = "🔊 Music playing... (tap to pause)";
+        } else {
+          bgMusic.pause();
+          musicPlaying = false;
+          musicBtn.innerText = "🎶 Tap to play romantic music";
+        }
+      } catch (err) {
+        alert("Tap once again to allow music 🎶");
+      }
+    });
+
+    function confettiBlast() {
+      const count = 180;
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement("div");
+        piece.style.position = "fixed";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.top = "-10px";
+        piece.style.width = "10px";
+        piece.style.height = "14px";
+        piece.style.borderRadius = "4px";
+        piece.style.opacity = "0.9";
+        piece.style.zIndex = "9999";
+        piece.style.background = `hsl(${Math.random() * 360}, 90%, 65%)`;
+
+        const duration = 2 + Math.random() * 2.5;
+        piece.animate(
+          [
+            { transform: "translateY(0) rotate(0deg)" },
+            { transform: `translateY(110vh) rotate(${Math.random() * 720}deg)` }
+          ],
+          {
+            duration: duration * 1000,
+            easing: "cubic-bezier(.2,.8,.2,1)"
+          }
+        );
+
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), duration * 1000);
+      }
+    }
+
+    // Start with random NO position
+    setTimeout(moveNoButton, 250);
+  </script>
+</body>
+</html>
